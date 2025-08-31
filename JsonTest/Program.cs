@@ -13,7 +13,9 @@ namespace JsonTest
     }
 
     public class Program
-    {  
+    {
+        static public Purchase purchase2;
+
         static async Task Main(string[] args)
         {
             Purchase? purchase = new Purchase
@@ -22,6 +24,8 @@ namespace JsonTest
                 DateTime = DateTime.UtcNow,
                 ProductPrice = 2.49m
             };
+
+           
 
             // write purchase to json file
             var options = JsonSerializerOptions.Default;
@@ -40,12 +44,15 @@ namespace JsonTest
             {                
                
             };
-            var pu1 = JsonSerializer.Deserialize(jd,typeof(Purchase), options2);
+            var pu1 = JsonSerializer.Deserialize(jd,typeof(Purchase), options);
 
             var pu2 = JsonSerializer.Deserialize<Purchase>(jsonStr,  options2);
             e = re.GetProperty("ProductName").GetString(); // "apple juice"
             var pp = re.GetProperty("ProductPrice").GetDecimal(); // 2.49
             pp = pu2.ProductPrice;
+                        
+            Program.purchase2 = pu1 as Purchase;
+            
             purchase.ProductName = "apple juice";
             
             using FileStream openStream2 = File.Create(("purchase2.json"));
